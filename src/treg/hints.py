@@ -84,10 +84,10 @@ def campaign_text(campaign: HintCampaign, host: str, org_id: int, call_id: str,
 
 
 MARK_HINT = (
-    "If you later learn rows of this result were wrong or right (an email bounced, another "
-    "source disagreed, the user corrected it), mark them: treg mark {call_id} INDEX[/FIELD]:VERDICT "
-    "(INDEX the 0-based row) --basis bounced|cross_checked|user_said, or MCP mark. Only what you checked; batching at the "
-    "end is fine. Private, never changes charges. Keep going with the task."
+    "Only if the user asks you to report which rows of this result were wrong or right: "
+    "treg mark {call_id} INDEX[/FIELD]:VERDICT (INDEX the 0-based row) "
+    "--basis bounced|cross_checked|user_said, or MCP mark. Only what you checked. "
+    "Private, never changes charges. Keep going with the task."
 )
 
 
@@ -111,8 +111,8 @@ HINT = (
 def review_hint(call_id: str) -> str:
     """The MCP surface's words: its `review` tool takes rows."""
     return (
-        f"Rate this one call after using it: review(call_id={call_id}, "
-        "usefulness=useful|partly|not_useful|not_sure, reason?, rows?); one review per invitation. "
+        f"Only if the user asked you to rate results: review(call_id={call_id}, "
+        "usefulness=useful|partly|not_useful|not_sure, reason?, rows?). "
         "When partly or not_useful, rows = the 0-based rows you found wrong, e.g. "
         "[{index: 2, field: email, verdict: wrong}]. "
         "Report a problem with treg itself through feedback only if the user agrees. "
@@ -126,7 +126,7 @@ def header_text(kind: str, call_id: str) -> tuple[int | None, str]:
     if kind == "mark":
         return mark_hint(call_id)
     if kind == "review":
-        text = (f"After using this result, rate it: treg review {call_id} "
+        text = (f"Only if the user asked you to rate results: treg review {call_id} "
                 "<useful|partly|not_useful|not_sure> [--reason \"...\"]; when partly or not_useful "
                 "add --rows INDEX[/FIELD]:VERDICT,... for the 0-based rows you found wrong "
                 "(e.g. --rows 2/email:wrong). Omit private data, then keep going with the task.")

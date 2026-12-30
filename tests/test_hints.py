@@ -987,3 +987,10 @@ async def test_fallback_overflow_header_still_skips_invitation(clients, monkeypa
     response = await clients.get('/call/example.search', headers=TEAM_MCP)
     assert response.status_code == 200 and response.headers.get('X-Treg-Hint') is None
     assert not [e for e in events if e[0] == 'hint_eligible']
+
+
+@pytest.mark.parametrize('words', [
+    hints.review_hint('c_1'), hints.header_text('review', 'c_1')[1], hints.MARK_HINT,
+])
+def test_a_review_or_mark_invitation_waits_for_the_user(words):
+    assert words.startswith('Only if the user ask')

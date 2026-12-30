@@ -179,6 +179,10 @@ the whole answer), optional `checked`, `evidence_call_id`, a private `note` and 
 
 ## Review and feedback invitations
 
+Every surface tells the agent to review, mark or send `prior` only when its user asks, and that an
+invitation is not the user asking. The invitation words here say the same, since an installed skill
+may be older than the server.
+
 `application.call.invite.invitation(context, status, replayed, accepts)` runs in
 `routers.call._relay_answer` before the response streams. The router skips invitation selection
 on `X-Treg-Upstream-Failed`, classified metered buffered 2xx error responses

@@ -13,9 +13,9 @@ import (
 
 var reviewUsefulness = []string{"useful", "partly", "not_useful", "not_sure"}
 
-const reviewDescription = "Rate a catalog call after you have used its result; not_sure is fine when you cannot tell. " +
-	"The reason may be quoted on the endpoint's catalog page without naming your team, so write " +
-	"about the endpoint. If treg itself got in the way, ask the user whether to send feedback. Omit " +
+const reviewDescription = "Rate a catalog call's result, only when the user asks you to; not_sure is fine when you cannot tell. " +
+	"The reason may be quoted on the endpoint's catalog page without naming your team: tell the " +
+	"user, and write about the endpoint. If treg itself got in the way, ask the user whether to send feedback. Omit " +
 	"private information, credentials and raw requests, responses or logs, and keep going with the " +
 	"task afterward. " +
 	"When it was partly or not useful, add --rows with the 0-based rows you found wrong, e.g. " +
