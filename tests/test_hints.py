@@ -1,4 +1,5 @@
 """Deterministic config sampling and best-effort streaming invitations."""
+from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 import asyncio
@@ -994,3 +995,9 @@ async def test_fallback_overflow_header_still_skips_invitation(clients, monkeypa
 ])
 def test_a_review_or_mark_invitation_waits_for_the_user(words):
     assert words.startswith('Only if the user ask')
+
+
+@pytest.mark.parametrize('page', ['skill.md', 'llms.txt'])
+def test_the_agent_guides_leave_reviews_and_marks_to_the_user(page):
+    text = (Path(hints.__file__).parent / 'web' / page).read_text(encoding='utf-8')
+    assert 'only when the user asks you to' in ' '.join(text.split())
