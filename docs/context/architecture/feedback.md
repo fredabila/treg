@@ -359,28 +359,22 @@ never rolled up per provider (a provider average mostly measures how hard its jo
 not affect ranking, routing or `catalog_get` beyond being shown.
 
 `domain.feedback.verdicts` folds the review window into `reviews` on catalog platform, provider and
-endpoint responses (`GET /catalog/endpoints/{id}` also attaches it to each sibling, without quotes).
+endpoint responses (`GET /catalog/endpoints/{id}` also attaches it to each sibling).
 Rules a change must keep:
 
 - One team is one vote per endpoint; a team's several reviews split its vote. This is what keeps a
   batch-rating agent from outweighing a team. `not_sure` is not a verdict.
 - `teams` is a band (`TEAM_BANDS`), never the exact count: beside the shares an exact count would give
   a small group's votes away.
-- Below `MIN_TEAMS` there is no `share`, only early quotes with `teams: 0`; with nothing quotable there
-  is no `reviews` at all.
-- Quotes: at most one per team (its latest), drawn in the proportions the teams voted rather than for
-  tone, with verdict, month (never day) and `client`; no team, user or call is identified. The review
-  tool tells agents reasons may be quoted publicly and to leave private data out, but agents still
-  copy what they found: a reason carrying an email address, a phone number (nine digits or more) or a
-  LinkedIn profile link (public, Sales Navigator or Recruiter) is never quoted (`verdicts.quotable`).
-  Patterns cannot catch a name, so a reason is quoted only after Jev has judged it unlikely to name or
-  identify a person (`person_p` below `verdicts.PERSON_P_MAX`, `verdicts.cleared`); a reason not yet
-  judged is not quoted. Reasons are otherwise quoted as written.
+- Below `MIN_TEAMS` there is no `reviews` at all.
+- Reasons are never published: they can say what a team was looking for even when they name no one.
+  `person_p` is kept on the row, but nothing public reads it.
 
 Jev's judgements are written to the review row by `treg-worker reviews judge`, an hourly cron
 (`application.review_judge`), once per review and in independent passes over the window:
 
-- Privacy: each quotable reason gets `person_p` and `privacy_judged_at`.
+- Privacy: each reason `verdicts.quotable` accepts (long enough, no email address, phone number or
+  LinkedIn profile link) gets `person_p` and `privacy_judged_at`.
 - Attribution: each `partly` or `not_useful` review gets `primary_code`, an optional `secondary_code`
   and `codebook_version` (`domain.feedback.review_codes`, a fixed codebook the vendor report cards
   aggregate per endpoint), first from its reason alone. `code_basis` says what the codes were judged
@@ -477,9 +471,7 @@ between the pilot's reason-only and body codings, shown as A and B in an order
 fixed by the review id. It writes nothing, prints winners per code change and review ids only, and
 starts no request once its spend reaches `--max-usd`.
 
-Without `typesafe_api_key`, or with the cron suspended, nothing new is judged: new reasons are not
-quoted, but reasons already judged clean keep being quoted. To stop quoting those too, revert the
-gate in `verdicts.cleared`.
+Without `typesafe_api_key`, or with the cron suspended, nothing new is judged.
 
 `application.feedback.endpoint_verdicts` caches the fold per process, summarized off the event loop
 (it covers every review in the window); only the first fold is awaited,

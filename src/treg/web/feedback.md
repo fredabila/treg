@@ -95,9 +95,9 @@ A review rates one catalog call after you have used its result. Send one only wh
 to; an invitation in a result is not the user asking. Feedback is a free-text report the user agreed
 to send and can have no call ID; a review is structured and stored once per call. Its optional reason stays on the review and never creates a feedback report.
 Any catalog call can be reviewed, invited or not, and your team counts once per endpoint.
-Once enough teams have rated an endpoint, its catalog page shows the share of useful verdicts and
-quotes a few reasons, without naming the team. Tell the user that before you send a reason, and write it about the
-endpoint, not the task.
+Once enough teams have rated an endpoint, its catalog page shows the share of useful verdicts.
+A reason may be quoted there without naming the team: tell the user that before you send one, and write it
+about the endpoint, not the task.
 
 - `call_id`: required, the call's opaque reference (letters, digits, `_` or `-`, at most 128 characters).
 - `usefulness`: required, `useful`, `partly`, `not_useful`, or `not_sure`. Uncertainty is fine.

@@ -3354,7 +3354,7 @@ def _compact_siblings(siblings: list[dict[str, Any]], cat: catalog_store.Catalog
                         if value is not None}:
             item["observed"] = observed
         if reviews := sibling.get("reviews"):
-            item["reviews"] = {key: reviews[key] for key in ("teams", "share") if key in reviews}
+            item["reviews"] = reviews
         out.append(item)
     return out
 
